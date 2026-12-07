@@ -86,6 +86,122 @@ The following tests were performed:
 - XSS protection
 - Testing with 52 tasks
 
+
+## Technical Documentation
+
+### 1. Architecture Decisions
+
+TaskFlow Lite follows a modular JavaScript architecture inspired by the MVC (Model-View-Controller) pattern.
+
+The application is divided into the following modules:
+
+**1. app.js – Application Controller**
+- Handles user interactions and application events.
+- Manages task creation, editing, deletion and completion.
+- Connects the storage, validation and rendering modules.
+- Uses event delegation for task action buttons.
+
+**2. storage.js – Data Management**
+- Saves tasks in browser LocalStorage.
+- Retrieves previously saved tasks.
+- Uses JSON.stringify() and JSON.parse() for data serialization.
+
+**3. render.js – User Interface**
+- Displays tasks dynamically.
+- Updates task statistics.
+- Applies filters for All, Active and Completed tasks.
+- Uses textContent to prevent HTML injection.
+
+**4. validation.js – Input Validation**
+- Checks empty task descriptions.
+- Restricts task descriptions to 120 characters.
+- Returns validation messages when input is invalid.
+
+**Why this architecture?**
+
+- Makes the code easier to understand and maintain.
+- Separates application logic into independent modules.
+- Allows individual modules to be updated without changing the entire application.
+- Improves code reusability and organization.
+
+### 2. LocalStorage Schema
+
+TaskFlow Lite uses browser LocalStorage to store task information.
+
+**Storage Key:** `tasks`
+
+**Data Format:** JSON array of task objects.
+
+Each task contains:
+
+| Property | Data Type | Description |
+|---|---|---|
+| id | String | Unique task identifier |
+| text | String | Task description |
+| completed | Boolean | Task completion status |
+| createdAt | String | Task creation date and time |
+
+**Example LocalStorage Data:**
+
+```json
+[
+  {
+    "id": "1733500000000",
+    "text": "Complete internship project",
+    "completed": false,
+    "createdAt": "2026-12-07T10:30:00.000Z"
+  },
+  {
+    "id": "1733500000001",
+    "text": "Prepare project documentation",
+    "completed": true,
+    "createdAt": "2026-12-07T10:35:00.000Z"
+  }
+]
+```
+
+**Storage Operations:**
+
+- Create or update: `localStorage.setItem()`
+- Retrieve: `localStorage.getItem()`
+- Convert data to JSON: `JSON.stringify()`
+- Convert JSON to JavaScript objects: `JSON.parse()`
+
+### 3. Event Flow Diagram
+
+The following diagram explains how user actions are processed in TaskFlow Lite.
+
+```mermaid
+flowchart TD
+    A[User Opens Application] --> B[Load Tasks from LocalStorage]
+    B --> C[Display Tasks and Statistics]
+    C --> D{User Action}
+
+    D -->|Add Task| E[Validate Input]
+    E -->|Valid| F[Create New Task]
+    E -->|Invalid| G[Display Error Message]
+
+    D -->|Edit Task| H[Update Task]
+    D -->|Delete Task| I[Remove Task]
+    D -->|Complete or Undo| J[Update Completion Status]
+    D -->|Filter Tasks| K[Apply Selected Filter]
+    D -->|Change Theme| L[Toggle Dark or Light Mode]
+
+    F --> M[Update Task Array]
+    H --> M
+    I --> M
+    J --> M
+
+    M --> N[Save Tasks to LocalStorage]
+    N --> O[Render Updated Tasks and Statistics]
+
+    K --> O
+    G --> C
+    L --> C
+    O --> C
+```
+
+
 ## Author
 
 Developed as part of the SoftNexis Web Development Internship.
