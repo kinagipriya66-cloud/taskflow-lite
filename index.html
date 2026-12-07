@@ -1,0 +1,135 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="TaskFlow Lite - A simple and interactive task management application.">
+    <title>TaskFlow Lite | Task Manager</title>
+
+    <link rel="stylesheet" href="styles/main.css">
+    <link rel="stylesheet" href="styles/utilities.css">
+</head>
+
+<body>
+
+    <div class="app-container">
+
+        <!-- Header -->
+        <header class="app-header">
+            <div class="brand">
+                <h1>TaskFlow <span>Lite</span></h1>
+                <p>Your tasks, organized simply.</p>
+            </div>
+
+            <button id="theme-toggle" class="theme-btn"
+                aria-label="Switch to dark mode">
+                🌙
+            </button>
+        </header>
+
+        <!-- Main Content -->
+        <main>
+
+            <!-- Task Statistics -->
+            <section class="stats-section" aria-label="Task statistics">
+
+                <div class="stat-card">
+                    <h3 id="total-count">0</h3>
+                    <p>Total Tasks</p>
+                </div>
+
+                <div class="stat-card">
+                    <h3 id="active-count">0</h3>
+                    <p>Active Tasks</p>
+                </div>
+
+                <div class="stat-card">
+                    <h3 id="completed-count">0</h3>
+                    <p>Completed Tasks</p>
+                </div>
+
+            </section>
+
+            <!-- Add Task Form -->
+            <section class="task-form-section">
+
+                <h2>Add a New Task</h2>
+
+                <form id="task-form">
+
+                    <label for="task-input">Task Description</label>
+
+                    <div class="input-group">
+
+                        <input
+                            type="text"
+                            id="task-input"
+                            placeholder="What do you need to do?"
+                            
+                            autocomplete="off"
+                            required
+                        >
+
+                        <button type="submit" id="add-task-btn">
+                            + Add Task
+                        </button>
+
+                    </div>
+
+                    <p id="error-message" class="error-message"
+                        role="alert"></p>
+
+                </form>
+
+            </section>
+
+            <!-- Task List -->
+            <section class="tasks-section">
+
+                <div class="tasks-heading">
+                    <h2>My Tasks</h2>
+                    <span id="task-count">0 tasks</span>
+                </div>
+
+                <!-- Filters -->
+                <div class="filter-buttons" aria-label="Filter tasks">
+
+                    <button class="filter-btn active"
+                        data-filter="all" aria-pressed="true">
+                        All
+                    </button>
+
+                    <button class="filter-btn"
+                        data-filter="active" aria-pressed="false">
+                        Active
+                    </button>
+
+                    <button class="filter-btn"
+                        data-filter="completed" aria-pressed="false">
+                        Completed
+                    </button>
+
+                </div>
+
+                <!-- Task List Container -->
+                <ul id="task-list" class="task-list"
+                    aria-live="polite">
+
+                </ul>
+
+            </section>
+
+        </main>
+
+        <!-- Footer -->
+        <footer class="app-footer">
+            <p>TaskFlow Lite | Stay organized, stay productive.</p>
+        </footer>
+
+    </div>
+
+    <script type="module" src="app.js"></script>
+
+</body>
+</html>

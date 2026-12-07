@@ -1,0 +1,99 @@
+
+/* ==============================
+   TaskFlow Lite - Utility Styles
+================================ */
+
+/* Dark Mode */
+
+body.dark-mode {
+    background: #111827;
+    color: #e5e7eb;
+}
+
+body.dark-mode .app-header,
+body.dark-mode .stat-card,
+body.dark-mode .task-form-section,
+body.dark-mode .tasks-section {
+    background: #1f2937;
+    color: #e5e7eb;
+}
+
+body.dark-mode .brand h1 {
+    color: #ffffff;
+}
+
+body.dark-mode .brand p,
+body.dark-mode .stat-card p,
+body.dark-mode #task-count {
+    color: #aab6c5;
+}
+
+body.dark-mode #task-input {
+    background: #374151;
+    color: #ffffff;
+    border-color: #4b5563;
+}
+
+body.dark-mode #task-input::placeholder {
+    color: #aab6c5;
+}
+
+body.dark-mode .task {
+    background: #273449;
+    border-color: #374151;
+}
+
+body.dark-mode .task span {
+    color: #e5e7eb;
+}
+
+body.dark-mode .task.completed span {
+    color: #9ca3af;
+}
+
+body.dark-mode .filter-btn {
+    background: #374151;
+    color: #e5e7eb;
+    border-color: #4b5563;
+}
+
+body.dark-mode .filter-btn.active {
+    background: #2699e8;
+    border-color: #2699e8;
+    color: #ffffff;
+}
+
+body.dark-mode .theme-btn {
+    background: #374151;
+    color: #ffffff;
+}
+
+body.dark-mode .app-footer {
+    color: #9ca3af;
+}
+
+/* Keyboard Focus */
+
+button:focus-visible,
+input:focus-visible {
+    outline: 3px solid #80caff;
+    outline-offset: 3px;
+}
+
+/* Utility Classes */
+
+.hidden {
+    display: none !important;
+}
+
+.text-center {
+    text-align: center;
+}
+
+.mt-10 {
+    margin-top: 10px;
+}
+
+.mb-10 {
+    margin-bottom: 10px;
+}
