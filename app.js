@@ -30,6 +30,19 @@ const showMessage = (message) => {
     errorMessage.textContent = message;
 };
 
+// Real-time task input validation
+taskInput.addEventListener("input", () => {
+
+    if (taskInput.value.length === 0) {
+        showMessage("");
+        return;
+    }
+
+    const validation = validateTask(taskInput.value);
+
+    showMessage(validation.valid ? "" : validation.message);
+});
+
 // Add a new task
 taskForm.addEventListener("submit", (event) => {
     event.preventDefault();
