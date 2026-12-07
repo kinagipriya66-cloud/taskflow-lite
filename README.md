@@ -68,7 +68,7 @@ Note: Run the project using Live Server because it uses JavaScript ES Modules.
 ![Task Management](./screenshots/task-management.png)
 
 ### Dark Mode
-![Dark Mode](./screenshots/dark-mode.png)V
+![Dark Mode](./screenshots/dark-mode.png)
 
 ## Testing
 
